@@ -18,6 +18,8 @@ declare global {
 const app = () => window.go?.gui?.App;
 
 export const api = {
+  // A native yes/no dialog; the web view's confirm() shows nothing and answers no.
+  confirm: (message: string, yes: string): Promise<boolean> => app().Confirm(message, yes),
   status: (): Promise<AppStatus> => app().Status(),
   update: (): Promise<void> => app().Update(),
   queue: (): Promise<QueueView> => app().Queue(),

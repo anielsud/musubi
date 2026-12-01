@@ -56,7 +56,7 @@ function M365Card({ status }: { status: AppStatus | null }) {
   }, []);
   if (!m) return <Spinner />;
   const connect = () => { setErr(''); api.m365Connect(); };
-  const signOut = () => { if (confirm('Sign out of Microsoft 365? What Musubi has already read stays.')) api.m365SignOut(); };
+  const signOut = () => { api.confirm('Sign out of Microsoft 365? What Musubi has already read stays.', 'Sign out').then((ok) => { if (ok) api.m365SignOut(); }); };
   return (
     <section className="kv">
       <div className="section-head"><span>Microsoft 365</span></div>

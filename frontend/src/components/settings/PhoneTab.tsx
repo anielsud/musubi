@@ -25,8 +25,7 @@ export function PhoneTab() {
     api.setPhoneEnabled(!v.enabled).then(() => { setBusy(false); load(); }, (e) => { setBusy(false); setErr(String(e)); load(); });
   };
   const revoke = (id: string, name: string) => {
-    if (!confirm(`Unpair ${name}? It stops syncing with this Mac. What is already on the phone stays there.`)) return;
-    api.phoneRevoke(id).then(load, (e) => setErr(String(e)));
+    api.confirm(`Unpair ${name}? It stops syncing with this Mac. What is already on the phone stays there.`, 'Unpair').then((ok) => { if (ok) api.phoneRevoke(id).then(load, (e) => setErr(String(e))); });
   };
   const devices = v.devices ?? [];
 

@@ -85,7 +85,7 @@ export function ModelsTab() {
   const pulling = new Set(cat.pulls ?? []);
   const pull = (n: string) => { setErr(''); api.pullModel(n).then(load, (e) => setErr(String(e))); };
   const remove = (n: string) => {
-    if (confirm(`Remove ${n} from this Mac? It can be downloaded again.`)) api.removeModel(n).then(load, (e) => setErr(String(e)));
+    api.confirm(`Remove ${n} from this Mac? It can be downloaded again.`, 'Remove').then((ok) => { if (ok) api.removeModel(n).then(load, (e) => setErr(String(e))); });
   };
   // The recorder marks itself busy before the call returns; its state says
   // so even if its feed isn't followed. A model already there just reloads.

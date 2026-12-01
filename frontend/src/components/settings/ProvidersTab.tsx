@@ -39,8 +39,9 @@ function ProviderCard({ p, onChanged }: { p: ProviderView; onChanged: () => void
     const msg = p.kind === 'gateway'
       ? 'Disconnect from the AI Gateway? The token is deleted from your Keychain, and models on the gateway stop working until you connect again.'
       : `Remove ${p.name}? Its key stays in the Keychain.`;
-    if (!confirm(msg)) return;
-    (p.kind === 'gateway' ? api.gatewayDisconnect() : api.deleteProvider(p.name)).then(onChanged, (e) => setErr(String(e)));
+    api.confirm(msg, p.kind === 'gateway' ? 'Disconnect' : 'Remove').then((ok) => {
+      if (ok) (p.kind === 'gateway' ? api.gatewayDisconnect() : api.deleteProvider(p.name)).then(onChanged, (e) => setErr(String(e)));
+    });
   };
   return (
     <section className="kv provider">

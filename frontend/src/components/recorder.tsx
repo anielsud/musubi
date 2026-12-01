@@ -108,7 +108,7 @@ export function RecordButton() {
   if (!recording) {
     return <button className="rec-btn" disabled={busy} title="Start recording: for a meeting it didn't notice" onClick={() => run(api.recorderStart)}>{busy ? <Spinner /> : '●'} Record</button>;
   }
-  const stop = () => { if (confirm('Stop recording this meeting? What is recorded so far is saved.')) run(api.recorderStop); };
+  const stop = () => { api.confirm('Stop recording this meeting? What is recorded so far is saved.', 'Stop recording').then((ok) => { if (ok) run(api.recorderStop); }); };
   return (
     <button className="rec-btn on" disabled={busy} title={`Recording ${st.session?.title || 'this meeting'}: click to stop`} onClick={stop}>
       {busy ? <Spinner /> : '■'} {elapsed(st.started_at || st.session?.created_at, now) || 'Stop'}
